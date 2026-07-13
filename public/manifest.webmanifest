@@ -1,0 +1,9 @@
+{
+  "name": "ForEval PSG",
+  "short_name": "ForEval PSG",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f1",
+  "theme_color": "#234b36",
+  "icons": []
+}

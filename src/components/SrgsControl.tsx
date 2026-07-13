@@ -1,0 +1,6 @@
+import { AlertCircle, AlertTriangle, CheckCircle2, Info } from 'lucide-react';
+import type { Project } from '../types';
+import { srgsPacks } from '../data/srgs';
+import { checkProject } from '../lib/rules';
+import { Section } from './Field';
+export function SrgsControl({p}:{p:Project}) { const pack=srgsPacks[p.region], checks=checkProject(p); const icons={error:<AlertCircle/>,warning:<AlertTriangle/>,info:<Info/>,ok:<CheckCircle2/>}; return <div className="stack"><Section title={`Référentiel — ${pack.name}`}><p><b>Approbation :</b> {pack.approved}{pack.effective&&<> · <b>Entrée en vigueur :</b> {pack.effective}</>}</p><ul>{pack.principles.map(x=><li key={x}>{x}</li>)}</ul><div className="families">{pack.standFamilies.map(f=><span title={f.definition} key={f.code}><b>{f.code}</b> {f.label}</span>)}</div></Section><Section title="Contrôles automatiques"><div className="checks">{checks.map(c=><article className={`check ${c.severity}`} key={c.id}>{icons[c.severity]}<div><strong>{c.title}</strong><p>{c.message}</p></div></article>)}</div></Section><p className="disclaimer">Le moteur V1 est un outil de pré-contrôle. Il ne remplace ni la lecture du SRGS complet, ni l’appréciation du CNPF, ni les autres réglementations applicables.</p></div> }
